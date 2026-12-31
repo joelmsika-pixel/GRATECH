@@ -53,6 +53,16 @@ router.afterEach(updateRouteMetadata)
 	overflow-x: hidden;
 }
 
+.app-shell {
+	padding-top: 116px;
+}
+
+@media (max-width: 980px) {
+	.app-shell {
+		padding-top: 106px;
+	}
+}
+
 .page-loader-overlay {
 	position: fixed;
 	inset: 0;
