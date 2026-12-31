@@ -1,10 +1,11 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import gratechLogo from '../../assets/optimized/gratech-company-logo.webp'
 
 const menuOpen = ref(false)
 const route = useRoute()
+const headerRef = ref(null)
 
 const links = [
 	{ label: 'Home', to: '/', name: 'home' },
@@ -18,10 +19,32 @@ const links = [
 watch(() => route.fullPath, () => {
 	menuOpen.value = false
 })
+
+function handleOutsideClick(event) {
+	if (menuOpen.value && headerRef.value && !headerRef.value.contains(event.target)) {
+		menuOpen.value = false
+	}
+}
+
+function handleScroll() {
+	if (menuOpen.value) {
+		menuOpen.value = false
+	}
+}
+
+onMounted(() => {
+	document.addEventListener('pointerdown', handleOutsideClick)
+	window.addEventListener('scroll', handleScroll, { passive: true })
+})
+
+onUnmounted(() => {
+	document.removeEventListener('pointerdown', handleOutsideClick)
+	window.removeEventListener('scroll', handleScroll)
+})
 </script>
 
 <template>
-	<header class="fixed top-0 right-0 left-0 z-10 bg-white font-[Avenir_Next,Avenir,Segoe_UI,sans-serif] text-[#080a12] shadow-[0_1px_0_rgb(13_18_56_/_12%)] transition-shadow duration-300 hover:shadow-none motion-reduce:transition-none">
+	<header ref="headerRef" class="fixed top-0 right-0 left-0 z-10 bg-white font-[Avenir_Next,Avenir,Segoe_UI,sans-serif] text-[#080a12] shadow-[0_1px_0_rgb(13_18_56_/_12%)] transition-shadow duration-300 hover:shadow-none motion-reduce:transition-none">
 		<div class="bg-[#0d1238] text-xs tracking-[0.04em] text-white max-[480px]:text-[10px]">
 			<div class="mx-auto flex min-h-[34px] w-[calc(100%_-_48px)] max-w-[1240px] items-center justify-between gap-4 max-[980px]:w-[calc(100%_-_36px)] max-[480px]:min-h-9 max-[480px]:w-[calc(100%_-_28px)]">
 				<span class="text-[13px] font-semibold max-[480px]:text-xs">Gratech Company</span>
