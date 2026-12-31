@@ -45,6 +45,14 @@ router.afterEach(updateRouteMetadata)
 </template>
 
 <style scoped>
+:global(html),
+:global(body),
+:global(#app) {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
+}
+
 .page-loader-overlay {
 	position: fixed;
 	inset: 0;
