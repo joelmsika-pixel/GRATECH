@@ -25,12 +25,12 @@ watch(() => route.fullPath, () => {
 		<div class="bg-[#0d1238] text-xs tracking-[0.04em] text-white max-[480px]:text-[10px]">
 			<div class="mx-auto flex min-h-[34px] w-[calc(100%_-_48px)] max-w-[1240px] items-center justify-between gap-4 max-[980px]:w-[calc(100%_-_36px)] max-[480px]:min-h-8 max-[480px]:w-[calc(100%_-_28px)]">
 				<span>Gratech Company </span>
-				<RouterLink class="inline-flex items-center gap-2 text-white no-underline transition-opacity duration-200 hover:opacity-75 motion-reduce:transition-none" to="/contact-us">
+				<a class="inline-flex items-center gap-2 text-white no-underline transition-opacity duration-200 hover:opacity-75 motion-reduce:transition-none" href="tel:+255710132903" aria-label="Call +255 710 132 903">
 					<svg class="h-3.5 w-3.5 flex-none fill-none stroke-white" viewBox="0 0 24 24" aria-hidden="true">
 						<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92Z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
 					</svg>
 					<span>+255 710 132 903</span>
-				</RouterLink>
+				</a>
 			</div>
 		</div>
 
