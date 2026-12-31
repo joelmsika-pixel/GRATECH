@@ -50,7 +50,7 @@ watch(() => route.fullPath, () => {
 
 			<nav
 				id="primary-navigation"
-				class="flex items-center justify-end gap-[clamp(14px,2vw,28px)] max-[980px]:absolute max-[980px]:top-full max-[980px]:right-0 max-[980px]:left-0 max-[980px]:z-20 max-[980px]:flex-col max-[980px]:items-stretch max-[980px]:gap-0 max-[980px]:bg-white max-[980px]:px-[18px] max-[980px]:pt-2 max-[980px]:pb-4 max-[980px]:shadow-[0_12px_18px_rgb(13_18_56_/_12%)] max-[980px]:transition-transform max-[980px]:duration-300 max-[980px]:ease-out motion-reduce:transition-none max-[980px]:data-[menu-open=true]:visible max-[980px]:data-[menu-open=true]:translate-y-0 max-[980px]:data-[menu-open=true]:pointer-events-auto max-[980px]:data-[menu-open=false]:invisible max-[980px]:data-[menu-open=false]:-translate-y-2 max-[980px]:data-[menu-open=false]:pointer-events-none"
+				class="flex items-center justify-end gap-[clamp(14px,2vw,28px)] max-[980px]:absolute max-[980px]:top-full max-[980px]:right-0 max-[980px]:z-20 max-[980px]:flex max-[980px]:w-[min(86vw,360px)] max-[980px]:max-h-[calc(100vh_-_116px)] max-[980px]:overflow-y-auto max-[980px]:flex-col max-[980px]:items-stretch max-[980px]:gap-1 max-[980px]:rounded-bl-2xl max-[980px]:border-l max-[980px]:border-b max-[980px]:border-[#e1e3ef] max-[980px]:bg-white max-[980px]:px-5 max-[980px]:py-4 max-[980px]:shadow-[0_18px_40px_rgb(13_18_56_/_18%)] max-[980px]:transition-transform max-[980px]:duration-300 max-[980px]:ease-out motion-reduce:transition-none max-[980px]:data-[menu-open=true]:visible max-[980px]:data-[menu-open=true]:translate-x-0 max-[980px]:data-[menu-open=true]:pointer-events-auto max-[980px]:data-[menu-open=false]:invisible max-[980px]:data-[menu-open=false]:translate-x-full max-[980px]:data-[menu-open=false]:pointer-events-none"
 				:data-menu-open="menuOpen"
 				aria-label="Main navigation"
 			>
@@ -61,22 +61,25 @@ watch(() => route.fullPath, () => {
 					:class="[
 						'group relative whitespace-nowrap transition-[color,background-color] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d1238] motion-reduce:transition-none',
 						link.name === 'contact'
-							? 'rounded bg-[#080a12] px-[17px] py-3 text-[13px] font-semibold text-white hover:bg-[#0d1238] max-[980px]:mt-3 max-[980px]:self-start max-[980px]:px-[15px] max-[980px]:py-[11px]'
-							: 'px-0 py-[10px] text-[13px] font-semibold text-[#252735] hover:text-[#0d1238] max-[980px]:px-1 max-[980px]:py-[13px] max-[980px]:text-sm',
+							? 'rounded bg-[#080a12] px-[17px] py-3 text-[13px] font-semibold text-white hover:bg-[#0d1238] max-[980px]:mt-3 max-[980px]:rounded-xl max-[980px]:px-4 max-[980px]:py-3.5 max-[980px]:text-center'
+							: 'px-0 py-[10px] text-[13px] font-semibold text-[#252735] hover:text-[#0d1238] max-[980px]:rounded-xl max-[980px]:px-4 max-[980px]:py-3.5 max-[980px]:text-sm max-[980px]:hover:bg-[#f4f5fb]',
 						{ 'text-[#0d1238]': route.name === link.name && link.name !== 'contact' },
 						{ 'bg-[#0d1238]': route.name === link.name && link.name === 'contact' },
+						{ 'bg-[#f0f1fb] text-[#0d1238]': route.name === link.name && link.name !== 'contact' },
 					]"
 					:aria-current="route.name === link.name ? 'page' : undefined"
 					@click="menuOpen = false"
 				>
-					<span>{{ link.label }}</span>
-					<span
-						v-if="link.name !== 'contact'"
-						:class="[
-							'absolute right-0 bottom-[3px] left-0 h-0.5 origin-left scale-x-0 bg-[#0d1238] transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none max-[980px]:right-auto max-[980px]:bottom-[9px] max-[980px]:w-6',
-							{ 'scale-x-100': route.name === link.name },
-						]"
-					></span>
+					<span class="relative inline-block">
+						{{ link.label }}
+						<span
+							v-if="link.name !== 'contact'"
+							:class="[
+								'absolute right-0 bottom-[-5px] left-0 h-0.5 origin-left scale-x-0 bg-[#0d1238] transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none',
+								{ 'scale-x-100': route.name === link.name },
+							]"
+						></span>
+					</span>
 				</RouterLink>
 			</nav>
 		</div>
