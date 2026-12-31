@@ -93,7 +93,7 @@ onUnmounted(() => {
 							: 'px-0 py-[10px] text-[13px] font-semibold text-[#252735] hover:text-[#0d1238] max-[980px]:rounded-xl max-[980px]:px-4 max-[980px]:py-3.5 max-[980px]:text-sm max-[980px]:hover:bg-[#f4f5fb]',
 						{ 'text-[#0d1238]': route.name === link.name && link.name !== 'contact' },
 						{ 'bg-[#0d1238]': route.name === link.name && link.name === 'contact' },
-						{ 'bg-[#f0f1fb] text-[#0d1238]': route.name === link.name && link.name !== 'contact' },
+						{ 'text-[#0d1238] max-[980px]:bg-[#f0f1fb]': route.name === link.name && link.name !== 'contact' },
 					]"
 					:aria-current="route.name === link.name ? 'page' : undefined"
 					@click="menuOpen = false"
