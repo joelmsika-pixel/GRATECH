@@ -228,7 +228,7 @@ onUnmounted(() => {
 			<div class="relative z-[1] mx-auto flex min-h-[320px] w-[calc(100%_-_64px)] max-w-[1240px] items-center py-[56px] max-[700px]:min-h-0 max-[700px]:w-[calc(100%_-_40px)] max-[700px]:py-[44px] max-[400px]:w-[calc(100%_-_32px)]">
 				<div class="clients-hero-copy relative z-[1] max-w-[790px]">
 					<h1 id="clients-title" class="m-0 max-w-[680px] text-[clamp(32px,4vw,48px)] font-semibold leading-[1.02] tracking-[-.065em] text-[#0d1238]">
-						Our clients are our <span class="text-[#7075df]">partners.</span>
+						Our clients are our <span class="text-[#00000]">partners.</span>
 					</h1>
 					<p class="mt-5 max-w-[570px] text-sm font-medium leading-[1.85] text-[#17234e]">
 						We’re proud to work with organizations across Tanzania, supporting their goals with thoughtful technology and dependable service.
